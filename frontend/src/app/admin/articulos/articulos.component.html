@@ -1,0 +1,93 @@
+<div class="container mt-4">
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h4 class="card-title mb-3">Articulos</h4>
+
+      <div *ngIf="success" class="alert alert-success">
+        {{ success }}
+      </div>
+
+      <div *ngIf="error" class="alert alert-danger">
+        {{ error }}
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-md-4">
+          <label class="form-label">Código *</label>
+          <input class="form-control" [(ngModel)]="articulo.codigo">
+        </div>
+
+        <div class="col-md-8">
+          <label class="form-label">Descripción *</label>
+          <input class="form-control" [(ngModel)]="articulo.descripcion">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Precio *</label>
+          <input type="number" class="form-control" [(ngModel)]="articulo.precio">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Imagen (URL) *</label>
+          <input class="form-control" [(ngModel)]="articulo.imagen">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Stock *</label>
+          <input type="number" class="form-control" [(ngModel)]="articulo.stock">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Tienda *</label>
+          <select class="form-select" [(ngModel)]="articulo.iD_TIENDA">
+            <option value="0">Seleccione una tienda</option>
+            <option *ngFor="let t of tiendas" [value]="t.iD_TIENDA">
+              {{ t.sucursal }} 
+            </option>
+          </select>
+        </div>
+
+        <div class="col-12 text-end">
+          <button class="btn btn-primary me-2" (click)="save()">Guardar</button>
+          <button class="btn btn-secondary" (click)="reset()">Limpiar</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <table class="table table-hover table-responsive">
+        <thead class="table-light">
+          <tr>
+            <th>Código</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Imagen</th>
+            <th>Stock</th>
+            <th>Tienda</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of articulos">
+            <td>{{ a.codigo }}</td>
+            <td>{{ a.descripcion }}</td>
+            <td>${{ a.precio }}</td>
+            <td><a [href]="a.imagen" target="_blank" rel="noopener">Ver Imagen</a></td>
+            <td>{{ a.stock }}</td>
+            <td>{{ a.tienda }}</td>
+            <td class="text-end">
+              <button class="btn btn-primary btn-sm me-2" (click)="edit(a)">Editar</button>
+              <button class="btn btn-danger btn-sm" (click)="delete(a.iD_ARTICULO)">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

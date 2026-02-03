@@ -1,0 +1,64 @@
+<div class="container mt-4">
+
+  <h3 class="mb-3">Artículos</h3>
+    <div *ngIf="success" class="alert alert-success">
+        {{ success }}
+      </div>
+
+      <div *ngIf="error" class="alert alert-danger">
+        {{ error }}
+    </div>
+
+  <label class="form-label">Filtrar por tienda</label>
+    <select class="form-select mb-3" [(ngModel)]="tiendaSeleccionada">
+        <option [ngValue]="0">Todas</option>
+        <option *ngFor="let t of tiendas" [ngValue]="t.iD_TIENDA">{{ t.sucursal }}</option>
+    </select>
+
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let a of articulosFiltrados">
+      <div class="card h-100 shadow-sm">
+        <img [src]="a.imagen" class="card-img-top" style="height:200px; object-fit:cover">
+        <div class="card-body">
+          <h5>{{ a.descripcion }}</h5>
+          <p>$ {{ a.precio }}</p>          
+          <input type="number" class="form-control mb-2"
+            placeholder="Cantidad" [(ngModel)]="a.stock">
+
+          <button class="btn btn-primary w-100" (click)="agregar(a)">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <h4>Carrito</h4>
+
+  <ul class="list-group mb-3">
+    <li class="list-group-item" *ngFor="let c of carrito">
+      Artículo {{ c.articulo }} | Cantidad: {{ c.cantidad }}
+    </li>
+  </ul> 
+
+  <button class="btn btn-success mb-4" (click)="comprar()"
+   >
+    Comprar
+  </button>
+
+  <hr>
+
+  <h4>Compras realizadas</h4>
+
+  <ul class="list-group">
+    <li class="list-group-item" *ngFor="let c of compras">
+      Artículo {{ c.articulo }} | Cantidad: {{ c.cantidad }} | Fecha: {{c.fecha}}
+    </li>
+  </ul>
+
+  <hr>
+
+</div>

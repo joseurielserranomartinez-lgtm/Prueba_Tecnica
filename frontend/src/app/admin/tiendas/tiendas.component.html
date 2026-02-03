@@ -1,0 +1,90 @@
+<div class="container mt-4">
+
+  <!-- FORM CARD -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h4 class="card-title mb-3">Tiendas</h4>
+
+      <!-- ALERTAS -->
+      <div *ngIf="success" class="alert alert-success">
+        {{ success }}
+      </div>
+
+      <div *ngIf="error" class="alert alert-danger">
+        {{ error }}
+      </div>
+
+      <!-- FORM -->
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label class="form-label">Sucursal *</label>
+          <input
+            class="form-control"
+            [(ngModel)]="tienda.sucursal"
+            placeholder="Nombre de la sucursal">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Dirección *</label>
+          <input
+            class="form-control"
+            [(ngModel)]="tienda.direccion"
+            placeholder="Dirección completa">
+        </div>
+
+        <div class="col-12 text-end">
+          <button class="btn btn-primary me-2" (click)="save()">
+            Guardar
+          </button>
+          <button class="btn btn-secondary" (click)="reset()">
+            Limpiar
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE CARD -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <table class="table table-hover table-responsive">
+        <thead class="table-light">
+          <tr>
+            <th>Sucursal</th>
+            <th>Dirección</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of tiendas">
+            <td>{{ t.sucursal }}</td>
+            <td>{{ t.direccion }}</td>
+            <td class="text-end">
+              <button
+                class="btn btn-primary btn-sm me-2"
+                (click)="edit(t)">
+                Editar
+              </button>
+              <button
+                class="btn btn-danger btn-sm"
+                (click)="delete(t.iD_TIENDA)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="tiendas.length === 0">
+            <td colspan="3" class="text-center text-muted">
+              No hay tiendas registradas
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+</div>
